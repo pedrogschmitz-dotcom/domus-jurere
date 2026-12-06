@@ -136,7 +136,6 @@ export default function Hero() {
           src="./images/fachada.jpg"
           alt="Fachada da DOMUS.JURERE em Jurerê Internacional"
           className="absolute inset-0 h-full w-full object-cover"
-          loading="eager"
           fetchPriority="high"
           decoding="async"
         />
