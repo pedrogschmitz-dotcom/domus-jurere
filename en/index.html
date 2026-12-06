@@ -373,6 +373,8 @@ footer nav a{color:rgba(246,241,232,.75)}
 .wa svg{width:28px;height:28px}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}.scrollcue:after{animation:none}.badge i{animation:none}}
 </style>
+<style>/* Modern Web Guidance: transição suave entre páginas */@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root){animation:.3s cubic-bezier(.4,0,1,1) both vt-out}::view-transition-new(root){animation:.5s cubic-bezier(0,0,.2,1) both vt-in}@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}</style>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.pdf","/*.zip","/video/*","/audio/*","/parceiros/videos/*"]}},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -1127,9 +1129,9 @@ let OCASIAO = '';
   if (v) { v.addEventListener('volumechange', () => { if (!v.muted && !v.paused && !a.paused) stop(); }); v.addEventListener('play', () => { if (!v.muted && !a.paused) stop(); }); }
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (function(){
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
