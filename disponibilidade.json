@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16",
+ "atualizado": "2026-12-17",
  "fonte": "Calendário do Airbnb (multicalendar do anfitrião), mesmo preço por noite",
  "observacao": "Valores por noite, casa inteira, em reais, iguais ao Airbnb. 'reservado' = noites ocupadas ou bloqueadas. Gerado por tools/sync_airbnb.py; não editar à mão.",
  "fim": "2027-04-30",
@@ -12,7 +12,7 @@
  "periodos": [
   {
    "nome": "baixa",
-   "de": "2026-12-16",
+   "de": "2026-12-17",
    "ate": "2026-12-19",
    "noite": 4500,
    "min": 2
@@ -118,6 +118,20 @@
   {
    "nome": "baixa",
    "de": "2027-03-29",
+   "ate": "2027-04-01",
+   "noite": 6400,
+   "min": 2
+  },
+  {
+   "nome": "baixa",
+   "de": "2027-04-02",
+   "ate": "2027-04-08",
+   "noite": 6560,
+   "min": 2
+  },
+  {
+   "nome": "baixa",
+   "de": "2027-04-09",
    "ate": "2027-04-19",
    "noite": 6400,
    "min": 2
