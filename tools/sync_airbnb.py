@@ -17,6 +17,20 @@ import json, sys, datetime as dt, pathlib
 D = dt.date.fromisoformat
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MIN_PADRAO = 2          # "Estadia de 2 a 30 noites" no Airbnb
+JANELA_ANTECEDENCIA = 3 # de hoje a hoje+2, "I" pode ser só antecedência mínima (a noite segue livre no site)
+
+
+def ler_reservados(path):
+    """Noites que o disponibilidade.json atual já mostra como reservadas."""
+    if not path.exists():
+        return set()
+    noites = set()
+    for r in json.loads(path.read_text()).get('reservado', []):
+        d = D(r['de'])
+        while d <= D(r['ate']):
+            noites.add(d)
+            d += dt.timedelta(days=1)
+    return noites
 
 
 def ler(path):
@@ -33,7 +47,9 @@ def ler(path):
     return dict(sorted(dias.items()))
 
 
-def montar(dias, hoje):
+def montar(dias, hoje, ja_reservado=frozenset()):
+    # Perto de hoje o Airbnb escreve "I" tanto na antecedência quanto num bloqueio (ex.: locação particular).
+    # O que separa os dois é o arquivo anterior: noite que já estava reservada e segue "I" continua reservada.
     ks = list(dias)
     # janela fechada: indisponíveis seguidos até o fim do arquivo
     fim = ks[-1]
@@ -60,7 +76,8 @@ def montar(dias, hoje):
     run = None
     for k in ks:
         n = dias[k]
-        livre = n['preco'] and not (n['ind'] and k >= hoje + dt.timedelta(days=3))
+        perto = k < hoje + dt.timedelta(days=JANELA_ANTECEDENCIA)
+        livre = n['preco'] and not (n['ind'] and (not perto or k in ja_reservado))
         if not livre:
             if reservado and D(reservado[-1]['ate']) == k - dt.timedelta(days=1):
                 reservado[-1]['ate'] = k.isoformat()
@@ -93,7 +110,11 @@ def main():
     src = sys.argv[1]
     hoje = D(sys.argv[sys.argv.index('--hoje') + 1]) if '--hoje' in sys.argv else dt.date.today()
     dias = ler(src)
-    fim, periodos, reservado = montar(dias, hoje)
+    dst = ROOT / 'disponibilidade.json'
+    ja_reservado = ler_reservados(dst)
+    fim, periodos, reservado = montar(dias, hoje, ja_reservado)
+    duvida = [k.isoformat() for k, n in dias.items() if n['ind'] and n['preco'] and k not in ja_reservado
+              and k < hoje + dt.timedelta(days=JANELA_ANTECEDENCIA)]
     out = {
         'atualizado': hoje.isoformat(),
         'fonte': 'Calendário do Airbnb (multicalendar do anfitrião), mesmo preço por noite',
@@ -103,7 +124,6 @@ def main():
         'periodos': periodos,
         'reservado': reservado,
     }
-    dst = ROOT / 'disponibilidade.json'
     antigo = dst.read_text() if dst.exists() else ''
     novo = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
     dst.write_text(novo)
@@ -118,6 +138,8 @@ def main():
         if s2 != s:
             fp.write_text(s2)
     print('fim', fim, '| períodos', len(periodos), '| reservado', len(reservado), '| mudou' if novo != antigo else '| igual')
+    if duvida:
+        print('indisponíveis no Airbnb e livres no site (antecedência?); se for bloqueio novo, conferir:', ', '.join(duvida))
 
 
 if __name__ == '__main__':
