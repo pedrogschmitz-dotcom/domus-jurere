@@ -46,7 +46,7 @@ S = {
      ('Jardim', 'Gramado, oliveiras e palmeiras em volta da casa.')],
   film_k='A casa em 22 segundos', film_h='Entre sem pressa.', film_p='Da piscina ao closet, da sala à varanda. Imagens reais, gravadas na casa.',
   film_li=['Casa inteira, de uso exclusivo', 'Atendimento direto, sem intermediários', 'Check-in personalizado'],
-  su_k='As suítes', su_h='Oito suítes, oito universos', su_p='Todas com banheiro privativo. Cada uma leva o nome de um deus do Olimpo.',
+  su_k='As suítes', su_h='Oito suítes, oito universos', su_p='Todas com banheiro privativo. Cada uma leva o nome de um morador do nosso mar.',
   pool_k='Lá fora', pool_h='Azul piscina, com jacuzzi.', pool_p='Piscina privativa, deck de sol e um jardim tropical com palmeiras. Tudo de uso exclusivo.',
   pb=[('Piscina com jacuzzi', 'Água azul e espreguiçadeiras ao sol da tarde.'), ('Jardim tropical', 'Palmeiras, gramado e caminhos em pedra.'), ('Privacidade', 'Casa inteira para o seu grupo. Quatro vagas cobertas.')],
   pool_alt='Piscina com jacuzzi vista do alto',
@@ -87,8 +87,9 @@ S = {
   ft_wa='WhatsApp · reservas pelo privado', lb_close='Fechar', lb_prev='Anterior', lb_next='Próxima', lb_aria='Galeria da suíte',
   js=dict(wa_hi='Olá, quero saber mais sobre a Domus Jurerê.', wa_form='Olá, vim pelo site da DOMUS Jurerê.', wa_nome='Nome', wa_per='Período', wa_hosp='Hóspedes', wa_msg='Mensagem',
           wa_datas='Olá, vim pelo site da DOMUS Jurerê e quero estas datas:', wa_entrada='Entrada', wa_saida='Saída', wa_est='Valor estimado no site', wa_oc='Interesse:',
-          su_alt='Suíte', su_fotos='fotos', su_ver='Ver fotos',
-          s_zeus='A suíte principal. Lustre de cristal e banheira de hidromassagem.', s_poseidon='Madeira, luz natural e porta para a varanda.',
+          su_alt='Suíte', su_fotos='fotos', su_ver='Ver fotos', su_master='suíte master',
+          su_names=dict(zeus='Búzios', poseidon='Lagosta', hera='Dourado', dionisio='Anchova', athena='Arraia', artemis='Polvo', apollo='Estrela-do-mar', aphrodite='Cavalo-marinho'),
+          s_zeus='A suíte master. Lustre de cristal e banheira de hidromassagem.', s_poseidon='Madeira, luz natural e porta para a varanda.',
           s_artemis='Luz natural, mesa para o café e tons claros.', s_apollo='Lustre de cristal e banheiro em granito.', s_hera='Cortinas douradas e a luz da manhã.',
           s_dionisio='Lustres de cristal e uma atmosfera serena.', s_aphrodite='Granito, espelhos e iluminação indireta.', s_athena='Tons claros, TV e banheiro em granito.',
           sm_empty='Escolha a entrada', sm_out='Agora, a saída', sm_noites='noites', sm_noite='noite', sm_media='média por noite', sm_tot='estimado',
@@ -128,7 +129,7 @@ S = {
      ('Garden', 'Lawn, olive trees and palms around the house.')],
   film_k='The house in 22 seconds', film_h='Come in, slowly.', film_p='From the pool to the closet, from the living room to the terrace. Real footage, filmed at the house.',
   film_li=['The whole house, for your exclusive use', 'Direct service, no intermediaries', 'Personal check-in'],
-  su_k='The suites', su_h='Eight suites, eight worlds', su_p='All with private bathroom. Each one named after a god of Olympus.',
+  su_k='The suites', su_h='Eight suites, eight worlds', su_p='All with private bathroom. Each one is named after a creature of our sea.',
   pool_k='Outside', pool_h='Pool blue, with jacuzzi.', pool_p='A private pool, a sun deck and a tropical garden with palm trees. All for your exclusive use.',
   pb=[('Pool with jacuzzi', 'Blue water and sun loungers in the afternoon sun.'), ('Tropical garden', 'Palm trees, lawn and stone paths.'), ('Privacy', 'The whole house for your group. Four covered parking spaces.')],
   pool_alt='Pool with jacuzzi from above',
@@ -169,8 +170,9 @@ S = {
   ft_wa='WhatsApp · private bookings', lb_close='Close', lb_prev='Previous', lb_next='Next', lb_aria='Suite gallery',
   js=dict(wa_hi='Hello, I would like to know more about Domus Jurerê.', wa_form='Hello, I came from the DOMUS Jurerê website.', wa_nome='Name', wa_per='Dates', wa_hosp='Guests', wa_msg='Message',
           wa_datas='Hello, I came from the DOMUS Jurerê website and would like these dates:', wa_entrada='Arrival', wa_saida='Departure', wa_est='Estimate on the website', wa_oc='Interested in:',
-          su_alt='Suite', su_fotos='photos', su_ver='See photos',
-          s_zeus='The principal suite. Crystal chandelier and a hydromassage tub.', s_poseidon='Wood, natural light and a door to the terrace.',
+          su_alt='Suite', su_fotos='photos', su_ver='See photos', su_master='master suite',
+          su_names=dict(zeus='Búzios (Whelk)', poseidon='Lobster', hera='Dourado', dionisio='Anchovy', athena='Stingray', artemis='Octopus', apollo='Starfish', aphrodite='Seahorse'),
+          s_zeus='The master suite. Crystal chandelier and a hydromassage tub.', s_poseidon='Wood, natural light and a door to the terrace.',
           s_artemis='Natural light, a breakfast table and soft tones.', s_apollo='Crystal chandelier and a granite bathroom.', s_hera='Golden curtains and the morning light.',
           s_dionisio='Crystal chandeliers and a serene atmosphere.', s_aphrodite='Granite, mirrors and indirect lighting.', s_athena='Soft tones, TV and a granite bathroom.',
           sm_empty='Choose arrival', sm_out='Now, departure', sm_noites='nights', sm_noite='night', sm_media='average per night', sm_tot='estimated',
@@ -210,7 +212,7 @@ S = {
      ('Jardín', 'Césped, olivos y palmeras alrededor de la casa.')],
   film_k='La casa en 22 segundos', film_h='Entre sin prisa.', film_p='De la piscina al vestidor, de la sala a la terraza. Imágenes reales, grabadas en la casa.',
   film_li=['La casa entera, de uso exclusivo', 'Atención directa, sin intermediarios', 'Check-in personalizado'],
-  su_k='Las suites', su_h='Ocho suites, ocho universos', su_p='Todas con baño privado. Cada una lleva el nombre de un dios del Olimpo.',
+  su_k='Las suites', su_h='Ocho suites, ocho universos', su_p='Todas con baño privado. Cada una lleva el nombre de un habitante de nuestro mar.',
   pool_k='Afuera', pool_h='Azul piscina, con jacuzzi.', pool_p='Piscina privada, solárium y un jardín tropical con palmeras. Todo de uso exclusivo.',
   pb=[('Piscina con jacuzzi', 'Agua azul y reposeras al sol de la tarde.'), ('Jardín tropical', 'Palmeras, césped y senderos de piedra.'), ('Privacidad', 'La casa entera para su grupo. Cuatro cocheras cubiertas.')],
   pool_alt='Piscina con jacuzzi desde arriba',
@@ -251,8 +253,9 @@ S = {
   ft_wa='WhatsApp · reservas en privado', lb_close='Cerrar', lb_prev='Anterior', lb_next='Siguiente', lb_aria='Galería de la suite',
   js=dict(wa_hi='Hola, quiero saber más sobre la Domus Jurerê.', wa_form='Hola, llegué por el sitio de DOMUS Jurerê.', wa_nome='Nombre', wa_per='Período', wa_hosp='Huéspedes', wa_msg='Mensaje',
           wa_datas='Hola, llegué por el sitio de DOMUS Jurerê y quiero estas fechas:', wa_entrada='Llegada', wa_saida='Salida', wa_est='Valor estimado en el sitio', wa_oc='Interés:',
-          su_alt='Suite', su_fotos='fotos', su_ver='Ver fotos',
-          s_zeus='La suite principal. Araña de cristal y bañera de hidromasaje.', s_poseidon='Madera, luz natural y salida a la terraza.',
+          su_alt='Suite', su_fotos='fotos', su_ver='Ver fotos', su_master='suite master',
+          su_names=dict(zeus='Búzios', poseidon='Langosta', hera='Dorado', dionisio='Anchoa', athena='Raya', artemis='Pulpo', apollo='Estrella de mar', aphrodite='Caballito de mar'),
+          s_zeus='La suite master. Araña de cristal y bañera de hidromasaje.', s_poseidon='Madera, luz natural y salida a la terraza.',
           s_artemis='Luz natural, mesa para el desayuno y tonos claros.', s_apollo='Araña de cristal y baño en granito.', s_hera='Cortinas doradas y la luz de la mañana.',
           s_dionisio='Arañas de cristal y una atmósfera serena.', s_aphrodite='Granito, espejos e iluminación indirecta.', s_athena='Tonos claros, TV y baño en granito.',
           sm_empty='Elija la llegada', sm_out='Ahora, la salida', sm_noites='noches', sm_noite='noche', sm_media='promedio por noche', sm_tot='estimado',
@@ -346,7 +349,7 @@ def page(k):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/img/casa/fachada-piscina-drone.jpg" fetchpriority="high">
-<link rel="stylesheet" href="/css/domus-3e.css?v=2">
+<link rel="stylesheet" href="/css/domus-3e.css?v=3">
 <script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":["/*.pdf","/*.zip","/video/*","/audio/*","/parceiros/videos/*"]}}}},{{"not":{{"selector_matches":"[target=_blank], [download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body>
@@ -560,7 +563,7 @@ def page(k):
  <img id="lbi" src="data:," alt=""><button class="nx" id="lbn" type="button" aria-label="{t['lb_next']}">›</button><div class="cap" id="lbc"></div>
 </div>
 <script type="application/json" id="i18n">{json.dumps(js, ensure_ascii=False)}</script>
-<script src="/js/domus-3e.js?v=2" defer></script>
+<script src="/js/domus-3e.js?v=3" defer></script>
 </body>
 </html>
 '''

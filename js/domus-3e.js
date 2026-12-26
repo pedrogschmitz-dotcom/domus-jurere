@@ -40,8 +40,21 @@
   // suítes + galeria de cada uma
   const SU = [{ id: 'zeus', n: 5, c: 3 }, { id: 'poseidon', n: 4, c: 1 }, { id: 'artemis', n: 3, c: 2 }, { id: 'apollo', n: 4, c: 2 },
     { id: 'hera', n: 3, c: 3 }, { id: 'dionisio', n: 4, c: 2 }, { id: 'aphrodite', n: 6, c: 1 }, { id: 'athena', n: 3, c: 1 }];
-  const NM = { zeus: 'Zeus', poseidon: 'Poseidon', artemis: 'Artemis', apollo: 'Apollo', hera: 'Hera', dionisio: 'Dionísio', aphrodite: 'Aphrodite', athena: 'Athena' };
-  $('r-su').innerHTML = SU.map((s, i) => `<button class="su" type="button" data-i="${i}"><div class="ph"><img src="/img/suites/${s.id}-${s.c}.jpg" alt="${L.su_alt} ${NM[s.id]}" loading="lazy" width="600" height="760"><span class="ct">${s.n} ${L.su_fotos}</span></div><h3>${NM[s.id]}</h3><p>${L['s_' + s.id]}</p><span class="mt">${L.su_ver} →</span></button>`).join('');
+  // nomes do mar (18/12/2026); os arquivos de foto continuam com o id antigo
+  const NM = L.su_names;
+  // ícone em azulejo de cada suíte (cores da paleta 3E)
+  const IC = {
+    zeus: ['#FFD400', '#0B3D6B', '<path d="M14 38 L24 8 L34 38 Z"/><path d="M17 30 Q24 26 31 30 M19 23 Q24 20 29 23 M21 16 Q24 14 27 16"/>'],
+    poseidon: ['#0B3D6B', '#FFFFFF', '<ellipse cx="24" cy="28" rx="6" ry="11"/><circle cx="13" cy="14" r="4"/><circle cx="35" cy="14" r="4"/><path d="M19 22 L15 17 M29 22 L33 17 M21 18 L17 5 M27 18 L31 5 M20 39 L24 44 L28 39"/>'],
+    artemis: ['#D6EAF7', '#0B3D6B', '<path d="M14 22 A10 10 0 0 1 34 22 V26 H14 Z"/><path d="M15 26 Q12 34 16 40 M21 26 Q19 35 22 42 M27 26 Q29 35 26 42 M33 26 Q36 34 32 40"/>'],
+    apollo: ['#FFFFFF', '#1B6CA8', '<path d="M24 6 L28.7 18.5 L42 19 L31.6 27.2 L35.2 40 L24 32.6 L12.8 40 L16.4 27.2 L6 19 L19.3 18.5 Z"/>'],
+    hera: ['#FFD400', '#0B3D6B', '<path d="M6 24 Q20 10 34 24 Q20 38 6 24 Z"/><path d="M34 24 L43 16 L43 32 Z"/><circle cx="13" cy="22" r="1.4"/>'],
+    dionisio: ['#0B3D6B', '#FFD400', '<path d="M5 24 Q22 16 36 24 Q22 32 5 24 Z"/><path d="M36 24 L44 18 L44 30 Z"/><path d="M12 24 H31"/>'],
+    aphrodite: ['#D6EAF7', '#0B3D6B', '<path d="M26 8 Q34 8 33 15 L39 16 L33 19 Q35 26 28 30 Q22 34 27 38 Q31 43 24 43 Q17 42 19 35 Q21 29 25 25 Q28 21 24 17 Q21 12 26 8 Z"/>'],
+    athena: ['#FFFFFF', '#1B6CA8', '<path d="M24 8 L42 22 L24 32 L6 22 Z"/><path d="M24 32 Q27 38 22 44"/>']
+  };
+  const ico = id => `<span class="ico" style="background:${IC[id][0]};color:${IC[id][1]}" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${IC[id][2]}</svg></span>`;
+  $('r-su').innerHTML = SU.map((s, i) => `<button class="su" type="button" data-i="${i}"><div class="ph"><img src="/img/suites/${s.id}-${s.c}.jpg" alt="${L.su_alt} ${NM[s.id]}" loading="lazy" width="600" height="760">${ico(s.id)}<span class="nf">${s.n} ${L.su_fotos}</span></div><h3>${NM[s.id]}${s.id === 'zeus' ? ` <small>${L.su_master}</small>` : ''}</h3><p>${L['s_' + s.id]}</p><span class="mt">${L.su_ver} →</span></button>`).join('');
   (function () {
     const lb = $('lb'), im = $('lbi'), cap = $('lbc'); let cur, k = 1;
     const show = () => { im.src = `/img/suites/${cur.id}-${k}.jpg`; im.alt = L.su_alt + ' ' + NM[cur.id]; cap.innerHTML = `${NM[cur.id]}<span>${k} / ${cur.n}</span>`; };

@@ -21,10 +21,10 @@ T = {
    gou_c=["Churrasqueira","Cozinha com vista para o jardim","Bancada de granito"],
    sal_k="03 · Salas", sal_h="Para estar <em>juntos.</em>", sal_p="Sala de estar com lareira, sala de jantar sob um lustre de cristal, sala de TV e uma escada helicoidal que une os andares.",
    sal_c=["Sala com lareira","Sala de jantar","Escada helicoidal","Sala de TV"],
-   zeu_k="04 · Suíte principal", zeu_h="Zeus, <em>a suíte principal.</em>", zeu_p="Cama king, lustre de cristal, mesa para o café da manhã e banheiro com banheira de hidromassagem sob janelas de bloco de vidro.",
+   zeu_k="04 · Suíte principal", zeu_h="Búzios, <em>a suíte principal.</em>", zeu_p="Cama king, lustre de cristal, mesa para o café da manhã e banheiro com banheira de hidromassagem sob janelas de bloco de vidro.",
    zeu_c=["Lustre de cristal","Quarto","Banheira de hidromassagem"],
    sui_k="As outras sete suítes", sui_h="Oito suítes, <em>cada uma com nome.</em>",
-   sui=[("Poseidon","Madeira, luz natural e porta para a varanda."),("Artemis","Luz natural, mesa para o café e tons claros."),("Apollo","Lustre de cristal e banheiro em granito."),("Hera","Cortinas douradas e a luz da manhã."),("Dionisio","Lustres de cristal e uma atmosfera serena."),("Aphrodite","Granito, espelhos e iluminação indireta."),("Athena","Tons claros, TV e banheiro em granito.")],
+   sui=[("Lagosta","Madeira, luz natural e porta para a varanda."),("Polvo","Luz natural, mesa para o café e tons claros."),("Estrela-do-mar","Lustre de cristal e banheiro em granito."),("Dourado","Cortinas douradas e a luz da manhã."),("Anchova","Lustres de cristal e uma atmosfera serena."),("Cavalo-marinho","Granito, espelhos e iluminação indireta."),("Arraia","Tons claros, TV e banheiro em granito.")],
    ser_k="05 · Serviços e localização", ser_h="A casa <em>atende.</em>",
    ser=[("Chef particular","Cafés da manhã, churrascos e jantares preparados na casa, sob encomenda."),("Concierge 24 h","Reservas, beach clubs, passeios e o que o grupo precisar."),("Transfer","Do aeroporto de Florianópolis, a cerca de 40 minutos.")],
    loc=[("Praia de Jurerê","300 m"),("Aeroporto de Florianópolis","40 min"),("Hóspedes","Até 17")],
@@ -41,10 +41,10 @@ T = {
    gou_c=["Grill","Kitchen with a garden view","Granite counter"],
    sal_k="03 · Living", sal_h="Made for <em>being together.</em>", sal_p="A drawing room with a fireplace, a formal dining room under a crystal chandelier, a TV room and a helical staircase joining the floors.",
    sal_c=["Fireplace room","Dining room","Helical staircase","TV room"],
-   zeu_k="04 · Principal suite", zeu_h="Zeus, <em>the principal suite.</em>", zeu_p="A king bed, a crystal chandelier, a breakfast table and a bathroom with a hydromassage tub beneath glass-block windows.",
+   zeu_k="04 · Principal suite", zeu_h="Búzios (Whelk), <em>the principal suite.</em>", zeu_p="A king bed, a crystal chandelier, a breakfast table and a bathroom with a hydromassage tub beneath glass-block windows.",
    zeu_c=["Crystal chandelier","Bedroom","Hydromassage tub"],
    sui_k="The other seven suites", sui_h="Eight suites, <em>each with a name.</em>",
-   sui=[("Poseidon","Wood, natural light and a door to the terrace."),("Artemis","Natural light, a breakfast table and soft tones."),("Apollo","Crystal chandelier and a granite bathroom."),("Hera","Golden curtains and the morning light."),("Dionisio","Crystal chandeliers and a serene atmosphere."),("Aphrodite","Granite, mirrors and indirect lighting."),("Athena","Soft tones, TV and a granite bathroom.")],
+   sui=[("Lobster","Wood, natural light and a door to the terrace."),("Octopus","Natural light, a breakfast table and soft tones."),("Starfish","Crystal chandelier and a granite bathroom."),("Dourado","Golden curtains and the morning light."),("Anchovy","Crystal chandeliers and a serene atmosphere."),("Seahorse","Granite, mirrors and indirect lighting."),("Stingray","Soft tones, TV and a granite bathroom.")],
    ser_k="05 · Services and location", ser_h="The house <em>takes care.</em>",
    ser=[("Private chef","Breakfasts, barbecues and dinners cooked in the house, on request."),("24 h concierge","Bookings, beach clubs, outings and whatever the group needs."),("Transfer","From Florianópolis airport, about 40 minutes away.")],
    loc=[("Jurerê beach","300 m"),("Florianópolis airport","40 min"),("Guests","Up to 17")],
@@ -61,10 +61,10 @@ T = {
    gou_c=["Parrilla","Cocina con vista al jardín","Mesón de granito"],
    sal_k="03 · Salas", sal_h="Para estar <em>juntos.</em>", sal_p="Living con chimenea, comedor formal bajo una araña de cristal, sala de TV y una escalera helicoidal que une los pisos.",
    sal_c=["Living con chimenea","Comedor","Escalera helicoidal","Sala de TV"],
-   zeu_k="04 · Suite principal", zeu_h="Zeus, <em>la suite principal.</em>", zeu_p="Cama king, araña de cristal, mesa para el desayuno y un baño con bañera de hidromasaje bajo ventanales de bloque de vidrio.",
+   zeu_k="04 · Suite principal", zeu_h="Búzios, <em>la suite principal.</em>", zeu_p="Cama king, araña de cristal, mesa para el desayuno y un baño con bañera de hidromasaje bajo ventanales de bloque de vidrio.",
    zeu_c=["Araña de cristal","Dormitorio","Bañera de hidromasaje"],
    sui_k="Las otras siete suites", sui_h="Ocho suites, <em>cada una con nombre.</em>",
-   sui=[("Poseidon","Madera, luz natural y salida a la terraza."),("Artemis","Luz natural, mesa para el desayuno y tonos claros."),("Apollo","Araña de cristal y baño en granito."),("Hera","Cortinas doradas y la luz de la mañana."),("Dionisio","Arañas de cristal y una atmósfera serena."),("Aphrodite","Granito, espejos e iluminación indirecta."),("Athena","Tonos claros, TV y baño en granito.")],
+   sui=[("Langosta","Madera, luz natural y salida a la terraza."),("Pulpo","Luz natural, mesa para el desayuno y tonos claros."),("Estrella de mar","Araña de cristal y baño en granito."),("Dorado","Cortinas doradas y la luz de la mañana."),("Anchoa","Arañas de cristal y una atmósfera serena."),("Caballito de mar","Granito, espejos e iluminación indirecta."),("Raya","Tonos claros, TV y baño en granito.")],
    ser_k="05 · Servicios y ubicación", ser_h="La casa <em>atiende.</em>",
    ser=[("Chef privado","Desayunos, asados y cenas preparados en la casa, a pedido."),("Concierge 24 h","Reservas, beach clubs, paseos y lo que el grupo necesite."),("Traslado","Desde el aeropuerto de Florianópolis, a unos 40 minutos.")],
    loc=[("Playa de Jurerê","300 m"),("Aeropuerto de Florianópolis","40 min"),("Huéspedes","Hasta 17")],
@@ -83,10 +83,10 @@ T["he"] = dict(lang="he", kicker="הפלייבוק של הבית · עונת 202
    gou_c=["גריל","מטבח עם נוף לגינה","משטח גרניט"],
    sal_k="03 · סלונים", sal_h="לבלות <em>ביחד.</em>", sal_p="סלון עם קמין, פינת אוכל מתחת לנברשת קריסטל, חדר טלוויזיה ומדרגות ספירלה שמחברות בין הקומות.",
    sal_c=["סלון עם קמין","פינת אוכל","מדרגות ספירלה","חדר טלוויזיה"],
-   zeu_k="04 · סוויטת המאסטר", zeu_h="זאוס, <em>סוויטת המאסטר.</em>", zeu_p="מיטת קינג, נברשת קריסטל, שולחן לארוחת בוקר ואמבטיה עם ג׳קוזי מתחת לחלונות של לבני זכוכית.",
+   zeu_k="04 · סוויטת המאסטר", zeu_h="בוזיוס, <em>סוויטת המאסטר.</em>", zeu_p="מיטת קינג, נברשת קריסטל, שולחן לארוחת בוקר ואמבטיה עם ג׳קוזי מתחת לחלונות של לבני זכוכית.",
    zeu_c=["נברשת קריסטל","חדר שינה","אמבטיית ג׳קוזי"],
    sui_k="שבע הסוויטות הנוספות", sui_h="שמונה סוויטות, <em>לכל אחת שם משלה.</em>",
-   sui=[("Poseidon","עץ, אור טבעי ויציאה למרפסת."),("Artemis","אור טבעי, שולחן לבוקר וגוונים בהירים."),("Apollo","נברשת קריסטל ואמבטיה בגרניט."),("Hera","וילונות זהב ואור של בוקר."),("Dionisio","נברשות קריסטל ואווירה רגועה."),("Aphrodite","גרניט, מראות ותאורה עקיפה."),("Athena","גוונים בהירים, טלוויזיה ואמבטיה בגרניט.")],
+   sui=[("לובסטר","עץ, אור טבעי ויציאה למרפסת."),("תמנון","אור טבעי, שולחן לבוקר וגוונים בהירים."),("כוכב ים","נברשת קריסטל ואמבטיה בגרניט."),("דוראדו","וילונות זהב ואור של בוקר."),("אנשובי","נברשות קריסטל ואווירה רגועה."),("סוסון ים","גרניט, מראות ותאורה עקיפה."),("טריגון","גוונים בהירים, טלוויזיה ואמבטיה בגרניט.")],
    ser_k="05 · שירותים ומיקום", ser_h="הבית <em>דואג לכם.</em>",
    ser=[("שף פרטי","ארוחות בוקר, מנגלים וארוחות ערב שמכינים לכם בבית, לפי הזמנה."),("קונסיירז׳ 24/7","הזמנות, ביץ׳ קלאבים, טיולים וכל מה שהחבר׳ה צריכים."),("הסעה","משדה התעופה של פלוריאנופוליס, בערך 40 דקות נסיעה.")],
    loc=[("חוף Jurerê","300 m"),("שדה התעופה של פלוריאנופוליס","40 min"),("אורחים","עד 17")],
@@ -183,14 +183,15 @@ def build(lang, partner):
     P.append(page_photo(L["sal_k"], L["sal_h"], L["sal_p"], "img/lareira.jpg",
                         ["img/playbook/comedor.jpg", "img/escada.jpg", "img/tv.jpg", "img/pedireito.jpg"],
                         [L["sal_c"][0], L["sal_c"][1], L["sal_c"][2], L["sal_c"][3], ""]))
-    # 6 zeus
+    # 6 suíte principal
     P.append(page_photo(L["zeu_k"], L["zeu_h"], L["zeu_p"], "img/suites/zeus-3.jpg",
                         ["img/suites/zeus-1.jpg", "img/suites/zeus-2.jpg", "img/suites/zeus-4.jpg"],
-                        ["Zeus", L["zeu_c"][0], L["zeu_c"][1], L["zeu_c"][2]]))
+                        [L["zeu_h"].split(",")[0], L["zeu_c"][0], L["zeu_c"][1], L["zeu_c"][2]]))
     # 7 outras suítes
-    covers = {"Poseidon": "poseidon-1", "Artemis": "artemis-2", "Apollo": "apollo-2", "Hera": "hera-3", "Dionisio": "dionisio-2", "Aphrodite": "aphrodite-1", "Athena": "athena-1"}
-    cards = "".join(f'<div style="background-image:url({U("img/suites/" + covers[n] + ".jpg")})"><b>{n}</b><span>{d}</span></div>' for n, d in L["sui"])
-    cards += f'<div style="background-image:url({U("img/suites/zeus-2.jpg")})"><b>Zeus</b><span>{L["zeu_k"].split("·")[1].strip()}</span></div>'
+    # mesma ordem de L["sui"]; os arquivos de foto continuam com o id antigo
+    covers = ["poseidon-1", "artemis-2", "apollo-2", "hera-3", "dionisio-2", "aphrodite-1", "athena-1"]
+    cards = "".join(f'<div style="background-image:url({U("img/suites/" + c + ".jpg")})"><b>{n}</b><span>{d}</span></div>' for c, (n, d) in zip(covers, L["sui"]))
+    cards += f'<div style="background-image:url({U("img/suites/zeus-2.jpg")})"><b>{L["zeu_h"].split(",")[0]}</b><span>{L["zeu_k"].split("·")[1].strip()}</span></div>'
     P.append(f'''<section class="pg"><div class="left" style="width:200mm"><p class="k">{L["sui_k"]}</p><h2>{L["sui_h"]}</h2></div><div class="suites">{cards}</div></section>''')
     # 8 serviços e localização
     ser = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in L["ser"])

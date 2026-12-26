@@ -129,7 +129,7 @@ header .btn{padding:12px 20px;font-size:14px}
 .su .ph{height:380px;border-radius:var(--r);overflow:hidden;margin-bottom:14px;position:relative}
 .su .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .su:hover .ph img{transform:scale(1.05)}
-.su .ct{position:absolute;right:12px;top:12px;font-size:12px;font-weight:600;background:rgba(255,255,255,.92);color:var(--tinta);padding:6px 11px;border-radius:99px}
+.su .nf{position:absolute;right:12px;top:12px;font-size:12px;font-weight:600;background:rgba(255,255,255,.92);color:var(--tinta);padding:6px 11px;border-radius:99px}
 .su h3{font-size:24px;margin-bottom:4px}
 .su p{font-size:14.5px;opacity:.82}
 .su .mt{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--limao)}
@@ -345,3 +345,9 @@ footer .tg{display:block;font-size:10px;letter-spacing:.42em;margin-top:10px;col
 @keyframes tgIn{to{opacity:.85}}
 @keyframes preOut{to{opacity:0;visibility:hidden;transform:translateY(-3%)}}
 @media (prefers-reduced-motion:reduce){#pre{display:none}}
+/* suítes com nomes do mar + ícone em azulejo (18/12/2026) */
+.su .ico{position:absolute;left:12px;top:12px;width:50px;height:50px;border-radius:16px 4px 16px 4px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(11,61,107,.25)}
+.su .ico svg{width:30px;height:30px}
+.su h3 small{font:600 11px/1 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--limao);color:var(--fundo);padding:5px 9px;border-radius:99px;vertical-align:4px;margin-left:6px}
+.su{display:flex;flex-direction:column;justify-content:flex-start;align-self:start}
+.su .ico svg{width:34px;height:34px}

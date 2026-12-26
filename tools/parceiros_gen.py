@@ -61,7 +61,7 @@ for f in FOTOS:
     if f["cat"] not in cats: cats.append(f["cat"])
 GAL = ""
 for c in cats:
-    items = "".join(f'<a class="ph" href="fotos/{f["f"]}" download><img src="fotos/web/{f["f"]}" alt="{html.escape(c)}" loading="lazy"><span>Baixar</span></a>' for f in FOTOS if f["cat"] == c)
+    items = "".join(f'<a class="ph" href="fotos/{f["f"]}" download{'="' + f["baixar"] + '"' if "baixar" in f else ""}><img src="fotos/web/{f["f"]}" alt="{html.escape(c)}" loading="lazy"><span>Baixar</span></a>' for f in FOTOS if f["cat"] == c)
     GAL += f'<h3 class="rv">{c}</h3><div class="grid rv">{items}</div>'
 
 wa = f"https://wa.me/{WA}?text=" + __import__("urllib.parse", fromlist=["quote"]).quote(WA_MSG)
@@ -214,8 +214,8 @@ footer{{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-are
       <li><b>Piscina privativa</b> com hidromassagem, solário e mesa ao ar livre</li>
       <li><b>Espaço gourmet</b> com churrasqueira, cozinha completa e mesas integradas ao jardim</li>
       <li><b>Salas</b> de estar com lareira, de jantar e de TV; pé-direito duplo</li>
-      <li><b>Suíte principal Zeus</b> com cama king e banheira de hidromassagem</li>
-      <li><b>Mais 7 suítes</b>: Poseidon, Artemis, Apollo, Hera, Dionisio, Aphrodite e Athena</li>
+      <li><b>Suíte principal Búzios</b> com cama king e banheira de hidromassagem</li>
+      <li><b>Mais 7 suítes</b>: Lagosta, Polvo, Estrela-do-mar, Dourado, Anchova, Cavalo-marinho e Arraia</li>
     </ul></div>
     <div class="rv"><h3 style="margin-top:0">Serviços e regras</h3><ul>
       <li><b>Sob encomenda:</b> chef particular, concierge 24 h e transfer do aeroporto</li>
@@ -248,7 +248,7 @@ footer{{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-are
   <p class="fine rv">Contato exclusivo de parceiros; não repasse ao cliente.</p>
 </div></section>
 
-<footer><div class="wrap">Domus Jurerê · Av. dos Búzios, Jurerê Internacional, Florianópolis · Material exclusivo para parceiros</div></footer>
+<footer><div class="wrap">Domus Jurerê · Jurerê Internacional, Florianópolis · Material exclusivo para parceiros</div></footer>
 <div class="toast" id="toast" hidden>Link copiado</div>
 <script>
 (function(){{

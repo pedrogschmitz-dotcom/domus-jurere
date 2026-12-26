@@ -103,13 +103,13 @@ T = [
     ('alt="Sala de TV" loading="lazy"><figcaption>Sala de TV</figcaption>', 'alt="Sala de TV" loading="lazy"><figcaption>Sala de TV</figcaption>', 'alt="TV room" loading="lazy"><figcaption>TV room</figcaption>'),
     # suíte
     ("04 · Suite principal</p>", "04 · Suíte principal</p>", "04 · Principal suite</p>"),
-    ("Zeus, <em>la suite principal.</em>", "Zeus, <em>a suíte principal.</em>", "Zeus, <em>the principal suite.</em>"),
+    ("Búzios, <em>la suite principal.</em>", "Búzios, <em>a suíte principal.</em>", "Búzios (Whelk), <em>the principal suite.</em>"),
     ("Cama king, araña de cristal, mesa para el desayuno y un baño con bañera de hidromasaje bajo ventanales de bloque de vidrio.",
      "Cama king, lustre de cristal, mesa para o café da manhã e banheiro com banheira de hidromassagem sob janelas de bloco de vidro.",
      "A king bed, a crystal chandelier, a breakfast table and a bathroom with a hydromassage tub beneath glass-block windows."),
-    ('alt="Suite principal Zeus" loading="lazy"><span class="cap">Suite Zeus</span>', 'alt="Suíte principal Zeus" loading="lazy"><span class="cap">Suíte Zeus</span>', 'alt="Zeus, the principal suite" loading="lazy"><span class="cap">Zeus suite</span>'),
-    ('alt="Suite Zeus con araña de cristal" loading="lazy"><figcaption>Araña de cristal</figcaption>', 'alt="Suíte Zeus com lustre de cristal" loading="lazy"><figcaption>Lustre de cristal</figcaption>', 'alt="Zeus suite with crystal chandelier" loading="lazy"><figcaption>Crystal chandelier</figcaption>'),
-    ('alt="Cama de la suite Zeus" loading="lazy"><figcaption>Dormitorio</figcaption>', 'alt="Cama king da suíte Zeus" loading="lazy"><figcaption>Quarto</figcaption>', 'alt="King bed in the Zeus suite" loading="lazy"><figcaption>Bedroom</figcaption>'),
+    ('alt="Suite principal Búzios" loading="lazy"><span class="cap">Suite Búzios</span>', 'alt="Suíte principal Búzios" loading="lazy"><span class="cap">Suíte Búzios</span>', 'alt="Búzios, the principal suite" loading="lazy"><span class="cap">Búzios suite</span>'),
+    ('alt="Suite Búzios con araña de cristal" loading="lazy"><figcaption>Araña de cristal</figcaption>', 'alt="Suíte Búzios com lustre de cristal" loading="lazy"><figcaption>Lustre de cristal</figcaption>', 'alt="Búzios suite with crystal chandelier" loading="lazy"><figcaption>Crystal chandelier</figcaption>'),
+    ('alt="Cama de la suite Búzios" loading="lazy"><figcaption>Dormitorio</figcaption>', 'alt="Cama king da suíte Búzios" loading="lazy"><figcaption>Quarto</figcaption>', 'alt="King bed in the Búzios suite" loading="lazy"><figcaption>Bedroom</figcaption>'),
     ('alt="Bañera de hidromasaje" loading="lazy"><figcaption>Bañera de hidromasaje</figcaption>', 'alt="Banheira de hidromassagem" loading="lazy"><figcaption>Banheira de hidromassagem</figcaption>', 'alt="Hydromassage tub" loading="lazy"><figcaption>Hydromassage tub</figcaption>'),
     ("Las otras siete suites</p>", "As outras sete suítes</p>", "The other seven suites</p>"),
     # serviços
@@ -136,6 +136,15 @@ T = [
     ('aria-label="Siguiente"', 'aria-label="Próxima"', 'aria-label="Next"'),
     ('aria-label="Anterior"', 'aria-label="Anterior"', 'aria-label="Previous"'),
     # script
+    # nomes do mar (18/12/2026); os arquivos de foto continuam com o id antigo
+    ("['poseidon','Langosta',", "['poseidon','Lagosta',", "['poseidon','Lobster',"),
+    ("['artemis','Pulpo',", "['artemis','Polvo',", "['artemis','Octopus',"),
+    ("['apollo','Estrella de mar',", "['apollo','Estrela-do-mar',", "['apollo','Starfish',"),
+    ("['hera','Dorado',", "['hera','Dourado',", "['hera','Dourado',"),
+    ("['dionisio','Anchoa',", "['dionisio','Anchova',", "['dionisio','Anchovy',"),
+    ("['aphrodite','Caballito de mar',", "['aphrodite','Cavalo-marinho',", "['aphrodite','Seahorse',"),
+    ("['athena','Raya',", "['athena','Arraia',", "['athena','Stingray',"),
+    ("<span>Barrio</span>", "<span>Bairro</span>", "<span>Neighborhood</span>"),
     ("'Madera, luz natural y salida a la terraza.'", "'Madeira, luz natural e porta para a varanda.'", "'Wood, natural light and a door to the terrace.'"),
     ("'Luz natural, mesa para el desayuno y tonos claros.'", "'Luz natural, mesa para o café e tons claros.'", "'Natural light, a breakfast table and soft tones.'"),
     ("'Araña de cristal y baño en granito.'", "'Lustre de cristal e banheiro em granito.'", "'Crystal chandelier and a granite bathroom.'"),
@@ -147,7 +156,7 @@ T = [
     ("'Hola, vi el playbook de Domus Jurerê y quisiera consultar disponibilidad y valores para la temporada 2026/27.'",
      "'Olá, vi o playbook da Domus Jurerê e gostaria de consultar disponibilidade e valores para a temporada 2026/27.'",
      "'Hello, I saw the Domus Jurerê playbook and would like to ask about availability and rates for the 2026/27 season.'"),
-    ("<span>Domus Jurerê · Av. dos Búzios, Jurerê Internacional, Florianópolis</span>", "<span>Domus Jurerê · Av. dos Búzios, Jurerê Internacional, Florianópolis</span>", "<span>Domus Jurerê · Av. dos Búzios, Jurerê Internacional, Florianópolis, Brazil</span>"),
+    ("<span>Domus Jurerê · Jurerê Internacional, Florianópolis</span>", "<span>Domus Jurerê · Jurerê Internacional, Florianópolis</span>", "<span>Domus Jurerê · Jurerê Internacional, Florianópolis, Brazil</span>"),
 ]
 
 def build(lang):
