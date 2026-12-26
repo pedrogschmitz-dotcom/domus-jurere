@@ -171,7 +171,7 @@ S = {
   js=dict(wa_hi='Hello, I would like to know more about Domus Jurerê.', wa_form='Hello, I came from the DOMUS Jurerê website.', wa_nome='Name', wa_per='Dates', wa_hosp='Guests', wa_msg='Message',
           wa_datas='Hello, I came from the DOMUS Jurerê website and would like these dates:', wa_entrada='Arrival', wa_saida='Departure', wa_est='Estimate on the website', wa_oc='Interested in:',
           su_alt='Suite', su_fotos='photos', su_ver='See photos', su_master='master suite',
-          su_names=dict(zeus='Búzios (Whelk)', poseidon='Lobster', hera='Dourado', dionisio='Anchovy', athena='Stingray', artemis='Octopus', apollo='Starfish', aphrodite='Seahorse'),
+          su_names=dict(zeus='Búzios (Whelk)', poseidon='Lobster', hera='Dourado', dionisio='Bluefish', athena='Stingray', artemis='Octopus', apollo='Starfish', aphrodite='Seahorse'),
           s_zeus='The master suite. Crystal chandelier and a hydromassage tub.', s_poseidon='Wood, natural light and a door to the terrace.',
           s_artemis='Natural light, a breakfast table and soft tones.', s_apollo='Crystal chandelier and a granite bathroom.', s_hera='Golden curtains and the morning light.',
           s_dionisio='Crystal chandeliers and a serene atmosphere.', s_aphrodite='Granite, mirrors and indirect lighting.', s_athena='Soft tones, TV and a granite bathroom.',

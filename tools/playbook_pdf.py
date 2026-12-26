@@ -44,7 +44,7 @@ T = {
    zeu_k="04 · Principal suite", zeu_h="Búzios (Whelk), <em>the principal suite.</em>", zeu_p="A king bed, a crystal chandelier, a breakfast table and a bathroom with a hydromassage tub beneath glass-block windows.",
    zeu_c=["Crystal chandelier","Bedroom","Hydromassage tub"],
    sui_k="The other seven suites", sui_h="Eight suites, <em>each with a name.</em>",
-   sui=[("Lobster","Wood, natural light and a door to the terrace."),("Octopus","Natural light, a breakfast table and soft tones."),("Starfish","Crystal chandelier and a granite bathroom."),("Dourado","Golden curtains and the morning light."),("Anchovy","Crystal chandeliers and a serene atmosphere."),("Seahorse","Granite, mirrors and indirect lighting."),("Stingray","Soft tones, TV and a granite bathroom.")],
+   sui=[("Lobster","Wood, natural light and a door to the terrace."),("Octopus","Natural light, a breakfast table and soft tones."),("Starfish","Crystal chandelier and a granite bathroom."),("Dourado","Golden curtains and the morning light."),("Bluefish","Crystal chandeliers and a serene atmosphere."),("Seahorse","Granite, mirrors and indirect lighting."),("Stingray","Soft tones, TV and a granite bathroom.")],
    ser_k="05 · Services and location", ser_h="The house <em>takes care.</em>",
    ser=[("Private chef","Breakfasts, barbecues and dinners cooked in the house, on request."),("24 h concierge","Bookings, beach clubs, outings and whatever the group needs."),("Transfer","From Florianópolis airport, about 40 minutes away.")],
    loc=[("Jurerê beach","300 m"),("Florianópolis airport","40 min"),("Guests","Up to 17")],

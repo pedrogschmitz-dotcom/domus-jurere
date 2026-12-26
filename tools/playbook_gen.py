@@ -141,7 +141,7 @@ T = [
     ("['artemis','Pulpo',", "['artemis','Polvo',", "['artemis','Octopus',"),
     ("['apollo','Estrella de mar',", "['apollo','Estrela-do-mar',", "['apollo','Starfish',"),
     ("['hera','Dorado',", "['hera','Dourado',", "['hera','Dourado',"),
-    ("['dionisio','Anchoa',", "['dionisio','Anchova',", "['dionisio','Anchovy',"),
+    ("['dionisio','Anchoa',", "['dionisio','Anchova',", "['dionisio','Bluefish',"),
     ("['aphrodite','Caballito de mar',", "['aphrodite','Cavalo-marinho',", "['aphrodite','Seahorse',"),
     ("['athena','Raya',", "['athena','Arraia',", "['athena','Stingray',"),
     ("<span>Barrio</span>", "<span>Bairro</span>", "<span>Neighborhood</span>"),
