@@ -55,10 +55,10 @@ S = {
   sv_k='Serviços', sv_h='Tudo pronto antes de você chegar',
   sv=[('Chef privativo', 'Cardápio sob medida, do café da manhã ao jantar.'), ('Concierge 24h', 'Uma pessoa dedicada durante toda a estadia.'), ('Transfer', 'Motorista e carro mediante agendamento, do aeroporto à casa.')],
   oc_k='Ocasiões', oc_h='Para os dias que ficam',
-  oc=[('Fevereiro', 'Carnaval', 'Dias de sol, piscina e festa, com a casa inteira para o grupo.'),
+  oc=[('Carnaval 2027 · reservado', 'Carnaval', 'Este ano já está reservado. Chame no privado para os próximos.'),
       ('Celebrações', 'Aniversários e bodas', 'Jantar com chef privativo, mesa para todos e quartos para a família.'),
       ('Empresas', 'Retiros e encontros', 'Oito suítes, salas amplas e privacidade para reuniões de liderança.'),
-      ('Réveillon 2026/27 · reservado', 'Réveillon em Jurerê', 'A virada mais disputada da Ilha. Este ano já está reservado; chame no privado para os próximos.')],
+      ('Réveillon 2026/27 · disponível', 'Réveillon em Jurerê', 'A casa inteira para a sua virada. Datas até 05/01, mínimo de 5 noites.')],
   cl_k='Datas e valores', cl_h='Escolha as suas datas', cl_p='Toque no dia da entrada e depois no dia da saída. O valor estimado aparece ao lado.',
   lg=['Baixa temporada', 'Feriado', 'Alta temporada', 'Réveillon e Carnaval', 'Reservado'],
   cal_prev='Mês anterior', cal_next='Próximo mês',
@@ -138,10 +138,10 @@ S = {
   sv_k='Services', sv_h='Everything ready before you arrive',
   sv=[('Private chef', 'A tailored menu, from breakfast to dinner.'), ('24h concierge', 'A dedicated person throughout your stay.'), ('Transfer', 'Driver and car on request, from the airport to the house.')],
   oc_k='Occasions', oc_h='For the days that stay with you',
-  oc=[('February', 'Carnival', 'Days of sun, pool and celebration, with the whole house for your group.'),
+  oc=[('Carnival 2027 · booked', 'Carnival', 'This year is already booked. Message us privately for the next ones.'),
       ('Celebrations', 'Birthdays and anniversaries', 'Dinner by a private chef, a table for everyone and rooms for the whole family.'),
       ('Companies', 'Retreats and gatherings', 'Eight suites, generous rooms and privacy for leadership meetings.'),
-      ('New Year 2026/27 · booked', 'New Year in Jurerê', 'The most sought-after New Year’s Eve on the island. This year is already booked; message us privately for the next ones.')],
+      ('New Year 2026/27 · available', 'New Year in Jurerê', 'The whole house for your New Year. Dates through January 5, 5-night minimum.')],
   cl_k='Dates & rates', cl_h='Choose your dates', cl_p='Tap your arrival day, then your departure day. The estimated rate appears alongside.',
   lg=['Low season', 'Holiday', 'High season', 'New Year and Carnival', 'Booked'],
   cal_prev='Previous month', cal_next='Next month',
@@ -221,10 +221,10 @@ S = {
   sv_k='Servicios', sv_h='Todo listo antes de su llegada',
   sv=[('Chef privado', 'Menú a medida, del desayuno a la cena.'), ('Concierge 24h', 'Una persona dedicada durante toda la estadía.'), ('Transfer', 'Chofer y auto con reserva previa, del aeropuerto a la casa.')],
   oc_k='Ocasiones', oc_h='Para los días que quedan',
-  oc=[('Febrero', 'Carnaval', 'Días de sol, piscina y fiesta, con la casa entera para el grupo.'),
+  oc=[('Carnaval 2027 · reservado', 'Carnaval', 'Este año ya está reservado. Escríbanos en privado para los próximos.'),
       ('Celebraciones', 'Cumpleaños y aniversarios', 'Cena con chef privado, una mesa para todos y habitaciones para la familia.'),
       ('Empresas', 'Retiros y encuentros', 'Ocho suites, salas amplias y privacidad para reuniones de liderazgo.'),
-      ('Año Nuevo 2026/27 · reservado', 'Año Nuevo en Jurerê', 'La noche de Año Nuevo más buscada de la isla. Este año ya está reservado; escríbanos en privado para los próximos.')],
+      ('Año Nuevo 2026/27 · disponible', 'Año Nuevo en Jurerê', 'La casa entera para su Año Nuevo. Fechas hasta el 05/01, mínimo de 5 noches.')],
   cl_k='Fechas y valores', cl_h='Elija sus fechas', cl_p='Toque el día de llegada y luego el de salida. El valor estimado aparece al lado.',
   lg=['Temporada baja', 'Feriado', 'Temporada alta', 'Año Nuevo y Carnaval', 'Reservado'],
   cal_prev='Mes anterior', cal_next='Mes siguiente',
@@ -466,7 +466,7 @@ def page(k):
 <section id="ocasioes">
  <div class="wrap head rv"><div><span class="kick">{t['oc_k']}</span><h2>{t['oc_h']}</h2></div>{arrows('r-oc')}</div>
  <div class="rail" id="r-oc">
-  {''.join(f'<a class="oc oc-link" data-oc="{esc(o[1])}"{MES if i == 0 else ""} href="#datas"><img src="/img/{im}" alt="" loading="lazy"><div><span class="k{" r" if i == 3 else ""}">{o[0]}</span><h3>{o[1]}</h3><p>{o[2]}</p></div></a>' for i, (im, o) in enumerate(zip(OC_IMG, t['oc'])))}
+  {''.join(f'<a class="oc oc-link" data-oc="{esc(o[1])}"{MES if i == 0 else ""} href="#datas"><img src="/img/{im}" alt="" loading="lazy"><div><span class="k{" r" if i in (0, 3) else ""}">{o[0]}</span><h3>{o[1]}</h3><p>{o[2]}</p></div></a>' for i, (im, o) in enumerate(zip(OC_IMG, t['oc'])))}
  </div>
 </section>
 
