@@ -16,52 +16,92 @@ WA_MSG = "Olá, sou corretor(a) da imobiliária ____ e tenho um cliente para a D
 D = json.load(open("disponibilidade.json", encoding="utf-8"))
 
 def brl(v): return "R$ " + f"{v:,.0f}".replace(",", ".")
-def dt(s): y, m, d = s.split("-"); return f"{d}/{m}"
 
-# feriados futuros (a partir de hoje)
+# Tabela de valores: tudo sai das noites do disponibilidade.json (de amanhã em diante, sem as reservadas).
+# Só a data da Páscoa é calculada, para achar o Carnaval e a Semana Santa no calendário.
 import datetime
-hoje = datetime.date.today().isoformat()
-fer = [p for p in D["periodos"] if p["nome"] == "feriado" and p["ate"] >= hoje]
-res = {(r["de"], r["ate"]) for r in D["reservado"]}
+DIA = datetime.timedelta(days=1)
+D_ = datetime.date.fromisoformat
+def dias(p):
+    d = D_(p["de"])
+    while d <= D_(p["ate"]): yield d; d += DIA
+def pascoa(y):
+    a, b, c = y % 19, y // 100, y % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    return datetime.date(y, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
+MESES = "Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro".split()
+amanha = datetime.date.today() + DIA
+reservadas = {d for r in D["reservado"] for d in dias(r)}
+noites = {d: p for p in D["periodos"] for d in dias(p) if d >= amanha and d not in reservadas}
+comum = D["padrao"]["semana"]
+terca = next(t for t in (pascoa(y) - 47 * DIA for y in range(amanha.year, amanha.year + 3)) if t >= amanha)
+santa = pascoa(terca.year)
 
-def linha(nome, quando, semana, fds, minimo, extra=""):
-    return f'<tr><td><b>{nome}</b><span>{quando}</span></td><td data-l="Seg a qui">{semana}</td><td data-l="Sex a dom">{fds}</td><td data-l="Mínimo">{minimo}</td></tr>'
+def grupo(d, p):
+    if p["nome"] == "reveillon": return "Réveillon"
+    if abs((d - terca).days) <= 4 and terca not in reservadas: return "Carnaval"
+    if santa - 3 * DIA <= d <= santa: return "Semana Santa"
+    if p["nome"] == "feriado" or (p["noite"] == comum and p["min"] > D["padrao"]["min"]): return "Feriados"
+    if p["noite"] == comum: return "Baixa temporada"
+    return "Alta temporada" if p["nome"] == "alta" else p["noite"]
 
-pad = D["padrao"]
-alta = next(p for p in D["periodos"] if p["nome"] == "alta" and p["ate"] >= hoje)
-rev = next(p for p in D["periodos"] if p["nome"] == "reveillon" and p["ate"] >= hoje)
-car = next((p for p in D["periodos"] if p["nome"] == "carnaval" and p["ate"] >= hoje), None)
-ss = next((p for p in D["periodos"] if p["nome"] == "semana_santa" and p["ate"] >= hoje), None)
+def trechos(ds):
+    out = []
+    for d in sorted(ds):
+        if out and out[-1][1] == d - DIA: out[-1][1] = d
+        else: out.append([d, d])
+    return out
+def datas(tr):
+    anos = {x.year for t in tr for x in t}
+    f = lambda d: f"{d:%d/%m/%Y}" if len(anos) > 1 else f"{d:%d/%m}"
+    s = " · ".join(f(a) if a == b else f"{f(a)} a {f(b)}" for a, b in tr)
+    return s if len(anos) > 1 else f"{s}/{anos.pop()}"
+n_noites = lambda m: f"{m} noite" + ("s" if m > 1 else "")
 
-rows = [
-    linha("Alta temporada", f"{dt(alta['de'])}/{alta['de'][:4]} a {dt(alta['ate'])}/{alta['ate'][:4]}", brl(alta["semana"]), brl(alta["fimdesemana"]), f"{alta['min']} noites"),
-    linha("Réveillon", f"{dt(rev['de'])} a {dt(rev['ate'])}", brl(rev["noite"]), brl(rev["noite"]), f"{rev['min']} noites"),
-]
-if car:
-    reservado = (car["de"], car["ate"]) in res or any(r["de"] <= car["de"] and r["ate"] >= car["ate"] for r in D["reservado"])
-    rows.append(linha("Carnaval", f"{dt(car['de'])} a {dt(car['ate'])}/{car['de'][:4]}", "Reservado" if reservado else brl(car["noite"]), "Reservado" if reservado else brl(car["noite"]), "—" if reservado else f"{car['min']} noites"))
-if ss:
-    rows.append(linha("Semana Santa", f"{dt(ss['de'])} a {dt(ss['ate'])}/{ss['de'][:4]}", brl(ss["semana"]), brl(ss["fimdesemana"]), f"{ss['min']} noites"))
-rows.append(linha("Feriados", " · ".join(f"{dt(p['de'])}–{dt(p['ate'])}" for p in fer), brl(fer[0]["noite"]) if fer else "—", brl(fer[0]["noite"]) if fer else "—", f"{fer[0]['min']} noites" if fer else "—"))
-rows.append(linha("Baixa temporada", "Demais datas", brl(pad["semana"]), brl(pad["fimdesemana"]), f"{pad['min']} noites"))
+def linha(nome, quando, preco, minimo):
+    return f'<tr><td><b>{nome}</b><span>{quando}</span></td><td data-l="Por noite">{preco}</td><td data-l="Mínimo">{minimo}</td></tr>'
+
+G = {}
+for d in sorted(noites): G.setdefault(grupo(d, noites[d]), []).append(d)
+rows = []
+for g, ds in G.items():
+    precos = sorted({noites[d]["noite"] for d in ds})
+    preco = brl(precos[0]) if len(precos) == 1 else f"{brl(precos[0])} a {brl(precos[-1])}"
+    mins = [noites[d]["min"] for d in ds]
+    geral = max(set(mins), key=mins.count)
+    minimo = n_noites(geral) + "".join(f"<br>{datas(trechos([d for d in ds if noites[d]['min'] == m])).rsplit('/', 1)[0]}: {n_noites(m)}" for m in sorted(set(mins) - {geral}))
+    if isinstance(g, int):
+        ms = list(dict.fromkeys(MESES[d.month - 1] for d in ds))
+        nome = ms[0] if len(ms) == 1 else (f"{ms[0]} e {ms[1].lower()}" if len(ms) == 2 else f"{ms[0]} a {ms[-1].lower()}")
+    else: nome = g
+    quando = f"Demais datas, até {D_(D['fim']):%d/%m/%Y}" if g == "Baixa temporada" else datas(trechos(ds))
+    rows.append((ds[0] if g not in ("Feriados", "Baixa temporada") else datetime.date(9998 + (g == "Baixa temporada"), 1, 1), linha(nome, quando, preco, minimo)))
+if terca in reservadas:
+    bloco = next(t for t in trechos(reservadas) if t[0] <= terca <= t[1])
+    rows.append((bloco[0], linha("Carnaval", datas([bloco]), "Reservado", "—")))
+rows = [r for _, r in sorted(rows, key=lambda r: r[0])]
+OCUP = datas(trechos(d for d in reservadas if d >= amanha))
 
 if OPT == "A":
     VALORES = f"""
     <div class="tbl rv"><table>
-      <thead><tr><th>Período</th><th>Seg a qui<small>por noite</small></th><th>Sex a dom<small>por noite</small></th><th>Mínimo</th></tr></thead>
+      <thead><tr><th>Período</th><th>Por noite<small>todos os dias da semana</small></th><th>Mínimo</th></tr></thead>
       <tbody>{''.join(rows)}</tbody></table></div>
-    <p class="fine rv">Casa inteira, valores por noite em reais. Caução e serviços extras (chef, transfer) à parte. Tabela atualizada em {D['atualizado'][8:10]}/{D['atualizado'][5:7]}/{D['atualizado'][:4]}; confirme sempre antes de enviar proposta.</p>"""
+    <p class="fine rv">Casa inteira, valores por noite em reais. Noites já reservadas: {OCUP}. Caução e serviços extras (chef, transfer) à parte. Tabela atualizada em {D['atualizado'][8:10]}/{D['atualizado'][5:7]}/{D['atualizado'][:4]}; confirme sempre antes de enviar proposta.</p>"""
 else:
     VALORES = """
     <div class="ask rv"><p>Os valores variam por data, número de noites e serviços. Envie as datas e o número de hóspedes e o proprietário responde com o valor fechado para o seu cliente.</p>
     <a class="pill gold" href="__WA__" target="_blank" rel="noopener"><i></i>Pedir valor ao proprietário</a></div>"""
 
+BX = lambda f: f'="{f["baixar"]}"' if "baixar" in f else ""
 cats = []
 for f in FOTOS:
     if f["cat"] not in cats: cats.append(f["cat"])
 GAL = ""
 for c in cats:
-    items = "".join(f'<a class="ph" href="fotos/{f["f"]}" download{'="' + f["baixar"] + '"' if "baixar" in f else ""}><img src="fotos/web/{f["f"]}" alt="{html.escape(c)}" loading="lazy"><span>Baixar</span></a>' for f in FOTOS if f["cat"] == c)
+    items = "".join(f'<a class="ph" href="fotos/{f["f"]}" download{BX(f)}><img src="fotos/web/{f["f"]}" alt="{html.escape(c)}" loading="lazy"><span>Baixar</span></a>' for f in FOTOS if f["cat"] == c)
     GAL += f'<h3 class="rv">{c}</h3><div class="grid rv">{items}</div>'
 
 wa = f"https://wa.me/{WA}?text=" + __import__("urllib.parse", fromlist=["quote"]).quote(WA_MSG)
@@ -141,7 +181,7 @@ td{{font:600 16px/1.3 var(--sans);font-variant-numeric:tabular-nums}}
 td b{{display:block;font:700 22px/1.1 var(--serif)}}
 td span{{display:block;font:500 12px/1.5 var(--sans);color:var(--mute);margin-top:4px;max-width:34ch}}
 tr:last-child td{{border-bottom:0}}
-@media (max-width:640px){{table{{min-width:0}}thead{{display:none}}tr{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}}tr:last-child{{border-bottom:0}}td{{border-bottom:0;padding:10px 14px}}td:first-child{{grid-column:1/-1;padding-bottom:2px}}td[data-l]:before{{content:attr(data-l);display:block;font:600 9px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}}}}
+@media (max-width:640px){{table{{min-width:0}}thead{{display:none}}tr{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}}tr:last-child{{border-bottom:0}}td{{border-bottom:0;padding:10px 14px}}td:first-child{{grid-column:1/-1;padding-bottom:2px}}td[data-l]:before{{content:attr(data-l);display:block;font:600 9px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}}}}
 .fine{{color:var(--mute);font-size:13px;margin-top:14px;max-width:80ch}}
 .ask{{border:1px solid var(--line);border-radius:6px;padding:28px;margin-top:30px;background:var(--ink2)}}
 .ask p{{color:var(--mute);margin-bottom:18px;max-width:60ch}}
@@ -158,6 +198,8 @@ footer{{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-are
 @media (prefers-reduced-motion:reduce){{.rv{{opacity:1;transform:none;transition:none}}}}
 .toast{{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:12px 18px;border-radius:999px}}
 </style>
+<style>/* Modern Web Guidance: transição suave entre páginas */@view-transition{{navigation:auto}}@media (prefers-reduced-motion:reduce){{@view-transition{{navigation:none}}}}::view-transition-old(root){{animation:.3s cubic-bezier(.4,0,1,1) both vt-out}}::view-transition-new(root){{animation:.5s cubic-bezier(0,0,.2,1) both vt-in}}@keyframes vt-out{{to{{opacity:0}}}}@keyframes vt-in{{from{{opacity:0}}}}</style>
+<script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":["/*.pdf","/*.zip","/video/*","/audio/*","/parceiros/videos/*"]}}}},{{"not":{{"selector_matches":"[target=_blank], [download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body>
 <header><div class="wrap"><img src="../img/logo-texto.png" alt="DOMUS"><span class="eyebrow">Kit do parceiro</span></div></header>
