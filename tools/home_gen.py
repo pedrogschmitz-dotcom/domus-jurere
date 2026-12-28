@@ -351,6 +351,7 @@ def page(k):
 <link rel="preload" as="image" href="/img/casa/fachada-piscina-drone.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/css/domus-3e.css?v=3">
 <script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":["/*.pdf","/*.zip","/video/*","/audio/*","/parceiros/videos/*"]}}}},{{"not":{{"selector_matches":"[target=_blank], [download]"}}}}]}},"eagerness":"moderate"}}]}}</script>
+<script defer src="/js/medicao.js"></script>
 </head>
 <body>
 <div id="pre" role="presentation" title="{t['skip']}"><div class="lk">{pre_tiles}</div><div class="tg">JURERÊ INTERNACIONAL</div></div>

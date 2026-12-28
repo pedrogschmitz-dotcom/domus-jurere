@@ -92,6 +92,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area
 </style>
 <style>/* Modern Web Guidance: transição suave entre páginas */@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}::view-transition-old(root){animation:.3s cubic-bezier(.4,0,1,1) both vt-out}::view-transition-new(root){animation:.5s cubic-bezier(0,0,.2,1) both vt-in}@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}</style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.pdf","/*.zip","/video/*","/audio/*","/parceiros/videos/*"]}},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}</script>
+<script defer src="/js/medicao.js"></script>
 </head>
 <body>
 <header><div class="wrap"><img src="../img/logo-texto.png" alt="DOMUS"><span class="eyebrow">Kit do parceiro</span></div></header>
