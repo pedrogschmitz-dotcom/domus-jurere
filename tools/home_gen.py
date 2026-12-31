@@ -100,7 +100,7 @@ S = {
 ),
 'en': dict(
   lang='en', og_locale='en_US', locale='en-US', path='/en/', canonical='https://domusjurere.com/en/',
-  title='DOMUS.JURERE · Luxury vacation mansion in Jurerê Internacional, Brazil',
+  title='DOMUS.JURERE · Luxury vacation mansion in Jurerê, Brazil',
   desc='DOMUS.JURERE: luxury vacation mansion in Jurerê Internacional, Florianópolis, Brazil. 8 suites, a pool with jacuzzi, private chef and concierge. See dates and rates.',
   og_title='DOMUS.JURERE · Jurerê Internacional, Brazil',
   og_desc='A work apart. Eight suites, a pool with jacuzzi and 800 m² of neoclassical architecture in Jurerê Internacional. See dates and rates.',
@@ -183,7 +183,7 @@ S = {
 ),
 'es': dict(
   lang='es', og_locale='es_ES', locale='es-AR', path='/es/', canonical='https://domusjurere.com/es/',
-  title='DOMUS.JURERE · Mansión de alquiler temporario en Jurerê Internacional',
+  title='DOMUS · Mansión de alquiler temporario, Jurerê Internacional',
   desc='DOMUS.JURERE: mansión de alquiler temporario en Jurerê Internacional, Florianópolis, Brasil. 8 suites, piscina con jacuzzi, chef privado y concierge. Vea fechas y valores.',
   og_title='DOMUS.JURERE · Jurerê Internacional, Brasil',
   og_desc='Una obra aparte. Ocho suites, piscina con jacuzzi y 800 m² de arquitectura neoclásica en Jurerê Internacional. Vea fechas y valores.',
@@ -301,6 +301,10 @@ def page(k):
           "address": {"@type": "PostalAddress", "addressLocality": "Florianópolis", "addressRegion": "SC", "addressCountry": "BR"},
           "sameAs": ["https://www.instagram.com/domus.jurere"]}
     ld_s = json.dumps(ld, ensure_ascii=False, separators=(',', ':'))
+    # nome do site para o Google: só na home da raiz (PT)
+    site_ld = ('<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "@id": "https://domusjurere.com/#website",
+               "url": "https://domusjurere.com/", "name": "Domus Jurerê", "alternateName": ["DOMUS.JURERE", "domusjurere.com"],
+               "inLanguage": ["pt-BR", "en", "es"]}, ensure_ascii=False, separators=(',', ':')) + '\n</script>\n') if k == 'pt' else ''
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": t['lang'],
                          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t['faq']]}, ensure_ascii=False)
     js = dict(t['js']); js['locale'] = t['locale']
@@ -339,7 +343,7 @@ def page(k):
 <meta name="twitter:title" content="{esc(t['og_title'])}">
 <meta name="twitter:description" content="{esc(t['og_desc'])}">
 <meta name="twitter:image" content="https://domusjurere.com/img/og-domus-3e.jpg">
-<script type="application/ld+json">
+{site_ld}<script type="application/ld+json">
 {ld_s}
 </script>
 <script type="application/ld+json">
